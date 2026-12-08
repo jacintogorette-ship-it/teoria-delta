@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Parte 1 — Sumário</title>
+<style>
+  :root {
+    --azul: #1a3a5c;
+    --azul-claro: #e8eef5;
+    --cinza-borda: #c8d3e0;
+    --cinza-texto: #333;
+    --destaque: #f5f9ff;
+    --juris: #fdf6ec;
+    --juris-borda: #e0b070;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    line-height: 1.55;
+    color: var(--cinza-texto);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 40px 80px;
+    background: #fdfdfb;
+  }
+  h1 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 2.2em;
+    color: var(--azul);
+    border-bottom: 4px solid var(--azul);
+    padding-bottom: 8px;
+    margin-top: 60px;
+    page-break-before: always;
+  }
+  h1:first-of-type { page-break-before: auto; }
+  h2 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.5em;
+    color: var(--azul);
+    margin-top: 40px;
+    border-left: 6px solid var(--azul);
+    padding-left: 12px;
+  }
+  h3 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.2em;
+    color: #24466b;
+    margin-top: 30px;
+  }
+  h4 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.05em;
+    color: #24466b;
+    margin-top: 24px;
+    font-style: italic;
+  }
+  p { margin: 0 0 14px; text-align: justify; }
+  .leg-box {
+    background: var(--destaque);
+    border-left: 5px solid var(--azul);
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 0.95em;
+    border-radius: 0 4px 4px 0;
+  }
+  .leg-box strong { color: var(--azul); }
+  .juris-box {
+    background: var(--juris);
+    border-left: 5px solid var(--juris-borda);
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 0.95em;
+  }
+  .nota {
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+    padding: 12px 16px;
+    margin: 20px 0;
+    font-size: 0.9em;
+    font-style: italic;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.92em;
+  }
+  th, td {
+    border: 1px solid var(--cinza-borda);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+  .sumario { font-family: "Helvetica Neue", Arial, sans-serif; }
+  .sumario h2 { border: none; padding-left: 0; }
+  .sumario ul { list-style: none; padding-left: 0; }
+  .sumario > ul > li {
+    margin-top: 18px;
+    font-weight: bold;
+    color: var(--azul);
+    font-size: 1.05em;
+    border-bottom: 1px dashed var(--cinza-borda);
+    padding-bottom: 4px;
+  }
+  .sumario ul ul { padding-left: 24px; margin-top: 6px; }
+  .sumario ul ul li {
+    font-weight: normal;
+    color: var(--cinza-texto);
+    margin-top: 3px;
+    font-size: 0.95em;
+  }
+  .sumario a { color: inherit; text-decoration: none; }
+  .sumario a:hover { text-decoration: underline; color: var(--azul); }
+  .capa {
+    text-align: center;
+    padding: 80px 20px;
+    border-bottom: 4px double var(--azul);
+    margin-bottom: 40px;
+  }
+  .capa h1 {
+    border: none;
+    font-size: 2.6em;
+    margin: 0 0 20px;
+    page-break-before: auto;
+  }
+  .capa .subtitulo {
+    font-size: 1.2em;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .capa .data {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.95em;
+    color: #777;
+    margin-top: 40px;
+  }
+  .voltar-topo {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--azul);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: sans-serif;
+    font-size: 0.8em;
+    opacity: 0.85;
+  }
+  .voltar-topo:hover { opacity: 1; }
+  @media print {
+    body { max-width: 100%; padding: 0; background: white; }
+    .voltar-topo { display: none; }
+    h1 { page-break-before: always; }
+    .leg-box, .juris-box, table { page-break-inside: avoid; }
+  }
+</style>
+<style>
+.navegacao {display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:20px 0;padding:12px 0;border-top:1px solid #c8d3e0;border-bottom:1px solid #c8d3e0;font: 0.9em Arial,sans-serif;} .navegacao a {color:#1a3a5c;text-decoration:none;font-weight:bold;} .navegacao a:hover {text-decoration:underline;} .indisponivel {color:#777;} @media print {.navegacao {display:none;} h1:first-of-type {break-before:auto;page-break-before:auto;} }
+</style></head>
+<body id="topo"><nav aria-label="Navegação entre partes" class="navegacao"><a href="parte2.html">Parte 2 — Direito Administrativo ▶</a></nav><section class="sumario" id="sumario">
+<h1 style="page-break-before:auto; border:none; font-size:1.8em; text-align:center;">SUMÁRIO</h1>
+<ul>
+<li><a href="parte2.html#adm">DIREITO ADMINISTRATIVO</a>
+<ul>
+<li><a href="parte2.html#adm-1">1. Princípios da Administração Pública</a></li>
+<li><a href="parte2.html#adm-2">2. Supremacia do Interesse Público, Proporcionalidade e Razoabilidade</a></li>
+<li><a href="parte2.html#adm-3">3. Atos Administrativos: Atributos, Espécies, Nulidades, Revogação e Convalidação</a></li>
+<li><a href="parte2.html#adm-4">4. Poderes Administrativos (Hierárquico, Disciplinar, Regulamentar e de Polícia)</a></li>
+<li><a href="parte2.html#adm-5">5. Responsabilidade Civil do Estado e do Agente Público</a></li>
+<li><a href="parte2.html#adm-6">6. Processo Administrativo Disciplinar (PAD) e Deveres Funcionais</a></li>
+<li><a href="parte2.html#adm-7">7. Licitações e Contratos (Lei 14.133/2021) — Dispensa e Inexigibilidade</a></li>
+<li><a href="parte2.html#adm-8">8. Improbidade Administrativa (Lei 14.230/2021)</a></li>
+<li><a href="parte2.html#adm-9">9. Lei 12.830/2013 — Prerrogativas e Autonomia Técnica do Delegado</a></li>
+<li><a href="parte2.html#adm-10">10. LINDB e a Responsabilidade Pessoal do Agente Público</a></li>
+<li><a href="parte2.html#adm-11">11. Lei de Acesso à Informação (Lei 12.527/2011)</a></li>
+<li><a href="parte2.html#adm-12">12. Governo Digital e Aplicabilidade a Estados e Municípios</a></li>
+<li><a href="parte2.html#adm-13">13. Regime Jurídico dos Servidores Públicos</a></li>
+</ul>
+</li>
+<li><a href="parte3.html#const">DIREITO CONSTITUCIONAL</a>
+<ul>
+<li><a href="parte3.html#const-1">1. Princípios Fundamentais</a></li>
+<li><a href="parte3.html#const-2">2. Direitos e Garantias Fundamentais</a></li>
+<li><a href="parte3.html#const-3">3. Devido Processo Legal, Contraditório e Ampla Defesa</a></li>
+<li><a href="parte3.html#const-4">4. Controle de Constitucionalidade (ADI, ADC, ADPF, ADO)</a></li>
+<li><a href="parte3.html#const-5">5. Representação Interventiva</a></li>
+<li><a href="parte3.html#const-6">6. Competência Legislativa (Penal, Processual e Segurança Pública)</a></li>
+<li><a href="parte3.html#const-7">7. Processo Legislativo</a></li>
+<li><a href="parte3.html#const-8">8. Intervenção Federal e Defesa do Estado</a></li>
+<li><a href="parte3.html#const-9">9. Estrutura da Segurança Pública (Art. 144 CF) — EC 142/2026</a></li>
+<li><a href="parte3.html#const-10">10. Federalismo e Repartição de Competências</a></li>
+<li><a href="parte3.html#const-11">11. Remédios Constitucionais</a></li>
+</ul>
+</li>
+<li><a href="parte3.html#crim">CRIMINOLOGIA</a>
+<ul>
+<li><a href="parte3.html#crim-1">1. Conceito, Definição e Autonomia Científica</a></li>
+<li><a href="parte3.html#crim-2">2. Objeto de Estudo: o Quadrilátero Criminológico</a></li>
+<li><a href="parte3.html#crim-3">3. Criminologia versus Direito Penal</a></li>
+<li><a href="parte3.html#crim-4">4. Métodos da Criminologia</a></li>
+<li><a href="parte3.html#crim-5">5. Escolas Criminológicas</a></li>
+<li><a href="parte3.html#crim-6">6. Teorias Sociológicas da Criminalidade</a></li>
+<li><a href="parte3.html#crim-7">7. Vitimologia</a></li>
+<li><a href="parte3.html#crim-8">8. Política Criminal e Prevenção do Delito</a></li>
+</ul>
+</li>
+<li><a href="parte4.html#dh">DIREITOS HUMANOS</a>
+<ul>
+<li><a href="parte4.html#dh-1">1. Conceito, Natureza e Características</a></li>
+<li><a href="parte4.html#dh-2">2. Evolução Histórica: Dimensões dos Direitos Humanos</a></li>
+<li><a href="parte4.html#dh-3">3. Incorporação de Tratados Internacionais no Brasil</a></li>
+<li><a href="parte4.html#dh-4">4. Sistema Global de Proteção (ONU)</a></li>
+<li><a href="parte4.html#dh-5">5. Sistema Interamericano (OEA)</a></li>
+<li><a href="parte4.html#dh-6">6. Convenção de Palermo</a></li>
+<li><a href="parte4.html#dh-7">7. Asilo, Refúgio, Extradição e Imunidades Diplomáticas</a></li>
+<li><a href="parte4.html#dh-8">8. Código de Conduta da ONU (CCEAL)</a></li>
+<li><a href="parte4.html#dh-9">9. Regras de Bangkok</a></li>
+<li><a href="parte4.html#dh-10">10. Declaração de Princípios de Justiça para Vítimas</a></li>
+<li><a href="parte4.html#dh-11">11. Proteção contra o Racismo e a Discriminação</a></li>
+<li><a href="parte4.html#dh-12">12. Trabalho Doméstico e Proteção contra a Escravidão Contemporânea (Lei 15.455/2026)</a></li>
+</ul>
+</li>
+<li><a href="parte4.html#civil">DIREITO CIVIL</a>
+<ul>
+<li><a href="parte4.html#civil-1">1. LINDB</a></li>
+<li><a href="parte4.html#civil-2">2. Fato Jurídico</a></li>
+<li><a href="parte4.html#civil-3">3. Negócio Jurídico</a></li>
+<li><a href="parte4.html#civil-4">4. Posse e Propriedade</a></li>
+<li><a href="parte4.html#civil-5">5. Responsabilidade Civil</a></li>
+<li><a href="parte4.html#civil-6">6. Direito de Família — Custódia Compartilhada de Animais de Estimação (Lei 15.392/2026)</a></li>
+</ul>
+</li>
+<li><a href="parte5.html#penal">DIREITO PENAL</a>
+<ul>
+<li><a href="parte5.html#penal-1">1. Conceito, Função e Princípios</a></li>
+<li><a href="parte5.html#penal-2">2. Aplicação da Lei Penal no Tempo</a></li>
+<li><a href="parte5.html#penal-3">3. Aplicação da Lei Penal no Espaço</a></li>
+<li><a href="parte5.html#penal-4">4. Teoria do Delito — Iter Criminis</a></li>
+<li><a href="parte5.html#penal-5">5. Antijuridicidade e Culpabilidade</a></li>
+<li><a href="parte5.html#penal-6">6. Dolo, Culpa e Espécies de Erro</a></li>
+<li><a href="parte5.html#penal-7">7. Concurso de Pessoas</a></li>
+<li><a href="parte5.html#penal-8">8. Concurso de Crimes e Crime Impossível</a></li>
+<li><a href="parte5.html#penal-9">9. Extinção da Punibilidade</a></li>
+<li><a href="parte5.html#penal-10">10. Associação Criminosa (art. 288 CP)</a></li>
+<li><a href="parte5.html#penal-11">11. Crimes Contra a Pessoa (incl. Lesão Corporal — art. 129)</a></li>
+<li><a href="parte5.html#penal-12">12. Crimes Contra a Dignidade Sexual (incl. Lei 15.353/2026)</a></li>
+<li><a href="parte5.html#penal-13">13. Crimes Contra o Patrimônio (Lei 15.397/2026; Lei 15.517/2026)</a></li>
+<li><a href="parte5.html#penal-14">14. Crimes Contra a Administração Pública (incl. Favorecimento Pessoal)</a></li>
+<li><a href="parte5.html#penal-15">15. Crimes Contra a Fé Pública</a></li><li><a href="parte5.html#penal-16">16. Teoria da Pena e Consequências da Condenação</a></li>
+</ul>
+</li>
+<li><a href="parte6.html#emp">DIREITO EMPRESARIAL</a>
+<ul>
+<li><a href="parte6.html#emp-1">1. Origem, Evolução Histórica e Autonomia</a></li>
+<li><a href="parte6.html#emp-2">2. Fontes e Características</a></li>
+<li><a href="parte6.html#emp-3">3. O Empresário</a></li>
+<li><a href="parte6.html#emp-4">4. Direito Societário</a></li>
+<li><a href="parte6.html#emp-5">5. Estabelecimento Empresarial, Institutos Complementares e Propriedade Industrial</a></li>
+<li><a href="parte6.html#emp-6">6. Direito Cambiário</a></li>
+<li><a href="parte6.html#emp-7">7. Títulos de Crédito em Espécie</a></li>
+<li><a href="parte6.html#emp-8">8. Institutos Cambiários</a></li>
+<li><a href="parte6.html#emp-9">9. Ações Cambiais e Prazos Prescricionais</a></li>
+<li><a href="parte6.html#emp-10">10. Sistema Financeiro Nacional</a></li>
+<li><a href="parte6.html#emp-11">11. Regime Especial das Instituições Financeiras</a></li>
+<li><a href="parte6.html#emp-12">12. Sistema Financeiro da Habitação</a></li>
+</ul>
+</li>
+<li><a href="parte6.html#lpe">LEIS PENAIS ESPECIAIS</a>
+<ul>
+<li><a href="parte6.html#lpe-1">1. Lei 11.343/2006 — Drogas</a></li>
+<li><a href="parte6.html#lpe-2">2. Lei 12.850/2013 — Organização Criminosa</a></li>
+<li><a href="parte6.html#lpe-3">3. Lei 13.869/2019 — Abuso de Autoridade</a></li>
+<li><a href="parte6.html#lpe-4">4. Lei 7.960/1989 — Prisão Temporária</a></li>
+<li><a href="parte6.html#lpe-5">5. Lei 8.137/1990 — Crimes Tributários e Econômicos (incl. Lei 8.176/1991 — Lei 15.517/2026)</a></li>
+<li><a href="parte6.html#lpe-6">6. Lei 11.340/2006 — Maria da Penha (incl. Leis 15.383, 15.411, 15.412, 15.438 e 15.455/2026)</a></li>
+<li><a href="parte6.html#lpe-7">7. Lei 9.455/1997 — Tortura (incl. Lei 15.410/2026 — Barbara Penna)</a></li>
+<li><a href="parte6.html#lpe-8">8. Lei 9.296/1996 — Interceptações Telefônicas</a></li>
+<li><a href="parte6.html#lpe-9">9. Lei 8.072/1990 — Crimes Hediondos</a></li>
+<li><a href="parte6.html#lpe-10">10. Lei 9.099/1995 — Juizados Especiais Criminais</a></li>
+<li><a href="parte6.html#lpe-11">11. Prerrogativas do Delegado de Polícia (incl. Lei 14.735/2023)</a></li>
+<li><a href="parte6.html#lpe-12">12. Lei 7.716/1989 — Racismo e Discriminação</a></li>
+<li><a href="parte6.html#lpe-13">13. Lei 9.605/1998 — Crimes Ambientais</a></li>
+<li><a href="parte6.html#lpe-14">14. Lei 10.826/2003 — Estatuto do Desarmamento</a></li>
+<li><a href="parte6.html#lpe-15">15. Lei 9.613/1998 — Lavagem de Dinheiro</a></li>
+<li><a href="parte6.html#lpe-16">16. Lei 14.344/2022 — Lei Henry Borel</a></li>
+</ul>
+</li>
+<li><a href="parte7.html#med">MEDICINA LEGAL</a>
+<ul>
+<li><a href="parte7.html#med-1">1. Perícia e Corpo de Delito</a></li>
+<li><a href="parte7.html#med-2">2. Prova Pericial x Prova Testemunhal</a></li>
+<li><a href="parte7.html#med-3">3. Laudo Pericial</a></li>
+<li><a href="parte7.html#med-4">4. Perito</a></li>
+<li><a href="parte7.html#med-5">5. Assistente Técnico</a></li>
+<li><a href="parte7.html#med-6">6. Relação entre Perito e Juiz</a></li>
+<li><a href="parte7.html#med-7">7. Atuação do Delegado de Polícia</a></li>
+<li><a href="parte7.html#med-8">8. Notificação Compulsória de Agravos e Violências</a></li>
+<li><a href="parte7.html#med-9">9. Antropologia Forense e Índice Cefálico</a></li>
+<li><a href="parte7.html#med-10">10. Traumatologia, Tanatologia e Asfixiologia Forense</a></li>
+<li><a href="parte7.html#med-11">11. Protocolo Integrado — Lei 15.516/2026</a></li>
+</ul>
+</li>
+<li><a href="parte7.html#proc">PROCESSO PENAL</a>
+<ul>
+<li><a href="parte7.html#proc-1">1. Princípios e Sistemas Processuais Penais</a></li>
+<li><a href="parte7.html#proc-2">2. Aplicação da Lei Processual Penal no Tempo</a></li>
+<li><a href="parte7.html#proc-3">3. Inquérito Policial</a></li>
+<li><a href="parte7.html#proc-4">4. Controle Judicial do Inquérito e do Arquivamento</a></li>
+<li><a href="parte7.html#proc-5">5. Competência</a></li>
+<li><a href="parte7.html#proc-6">6. Foro por Prerrogativa de Função e Tribunal do Júri</a></li>
+<li><a href="parte7.html#proc-7">7. Prisões e Medidas Cautelares</a></li>
+<li><a href="parte7.html#proc-8">8. Audiência de Custódia e Audiência de Justificação</a></li>
+<li><a href="parte7.html#proc-9">9. Provas</a></li>
+<li><a href="parte7.html#proc-10">10. Cadeia de Custódia (incl. Lei 15.516/2026)</a></li>
+<li><a href="parte7.html#proc-11">11. Meios de Obtenção de Prova</a></li>
+<li><a href="parte7.html#proc-12">12. Interrogatório do Acusado</a></li>
+<li><a href="parte7.html#proc-13">13. Procedimentos Especiais</a></li>
+<li><a href="parte7.html#proc-14">14. Recursos e Nulidades</a></li>
+<li><a href="parte7.html#proc-15">15. Execução Penal (incl. Leis 15.358, 15.402 e 15.410/2026)</a></li>
+</ul>
+</li>
+<li><a href="parte7.html#pratica">RESUMO CONSOLIDADO PARA A PROVA PRÁTICA</a>
+<ul>
+<li><a href="parte7.html#pratica-1">1. Estrutura e Formalidades das Peças Policiais</a></li>
+<li><a href="parte7.html#pratica-2">2. Tipificação Penal e Análise Jurídica dos Fatos</a></li>
+<li><a href="parte7.html#pratica-3">3. Prisões Cautelares</a></li>
+<li><a href="parte7.html#pratica-4">4. Meios de Obtenção de Prova e Medidas Probatórias Restritivas</a></li>
+<li><a href="parte7.html#pratica-5">5. Providências Práticas e Atribuições Indelegáveis do Delegado</a></li>
+<li><a href="parte7.html#pratica-6">6. Aplicação a Temas Penais Frequentemente Cobrados</a></li>
+<li><a href="parte7.html#pratica-7">7. Diretrizes Estratégicas para a Redação</a></li><li><a href="parte7.html#pratica-8">8. Modelos de peças e exercícios de aplicação</a></li>
+</ul>
+</li>
+</ul>
+</section><nav aria-label="Navegação entre partes" class="navegacao"><a href="parte2.html">Parte 2 — Direito Administrativo ▶</a></nav></body>
+</html>
